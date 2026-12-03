@@ -26,6 +26,8 @@
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px 24px; margin-top: 24px; }
     footer { border-top: 1px solid var(--border); margin-top: 56px; padding-top: 24px; color: var(--muted); font-size: .9rem; }
     footer a { margin-right: 16px; }
+    .yt { display: inline-flex; align-items: center; gap: 10px; margin-top: 20px; padding: 8px 14px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: #fff; text-decoration: none; font-weight: 500; }
+    .yt svg { width: 28px; height: 20px; }
   </style>
 </head>
 <body>
@@ -35,6 +37,11 @@
     <p class="lead">A private desktop tool that uploads and schedules videos to one YouTube channel:
       <a href="https://www.youtube.com/channel/UCx87-R1_6UrtcmWdgdIHanA">Rouh Al-Quran</a>, a channel of Quran recitation
       videos with Arabic text and English translation.</p>
+
+    <a class="yt" href="https://www.youtube.com/channel/UCx87-R1_6UrtcmWdgdIHanA">
+      <svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg>
+      Uploads to YouTube with YouTube API Services
+    </a>
 
     <h2>What it does</h2>
     <ul>
@@ -51,11 +58,13 @@
       <p>This tool uses YouTube API Services. By using it you agree to the
         <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. See also the
         <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and our
-        <a href="privacy.html">Privacy Policy</a>.</p>
+        <a href="privacy.html">Privacy Policy</a> and
+        <a href="terms.html">Terms of Service</a>.</p>
     </div>
 
     <footer>
       <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
       <a href="https://www.youtube.com/channel/UCx87-R1_6UrtcmWdgdIHanA">YouTube channel</a>
       <a href="mailto:jasser.hamdi@fsb.ucar.tn">Contact</a>
     </footer>
