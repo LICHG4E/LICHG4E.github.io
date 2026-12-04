@@ -1,1573 +1,384 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-  <!-- ============================================
-       SalahMate — Official Homepage
-       All-in-one Islamic Companion App
-       ============================================ -->
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SalahMate — Your All-in-One Islamic Companion App</title>
-
-  <!-- SEO Meta Tags -->
-  <meta name="description" content="SalahMate is a lightweight, distraction-free Islamic companion app featuring Quran reading, multiple recitations, Tafsir, prayer times, Qibla direction, daily Adhkar, and offline support." />
-  <meta name="keywords" content="SalahMate, Quran app, prayer times, Islamic app, Qibla, Adhkar, Tafsir, Muslim app, Salah, Android" />
-  <meta name="author" content="GroveReaper" />
-  <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#121212" />
-
-  <!-- Open Graph Tags -->
-  <meta property="og:title" content="SalahMate — Your All-in-One Islamic Companion App" />
-  <meta property="og:description" content="Quran, Prayer Times, Qibla, Adhkar & more — beautifully simple, distraction-free, and built for focus." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://lichg4e.github.io/SalahMate_privacy_policy/" />
-  <meta property="og:image" content="images/salahMate.png" />
-  <meta property="og:locale" content="en_US" />
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="SalahMate — Your All-in-One Islamic Companion App" />
-  <meta name="twitter:description" content="Quran, Prayer Times, Qibla, Adhkar & more — beautifully simple." />
-  <meta name="twitter:image" content="images/salahMate.png" />
-
-  <!-- Favicon -->
-  <link rel="icon" href="images/salahMate.png" type="image/png" />
-  <link rel="apple-touch-icon" href="images/salahMate.png" />
-
-  <!-- Google Fonts — Inter for clean modern typography -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <style>
-    /* ==============================================
-       CSS RESET & BASE STYLES
-       ============================================== */
-    *, *::before, *::after {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      -webkit-text-size-adjust: 100%;
-    }
-
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background-color: #121212;
-      color: #FFFFFF;
-      line-height: 1.6;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    img {
-      max-width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    ul, ol {
-      list-style: none;
-    }
-
-    /* ==============================================
-       CSS CUSTOM PROPERTIES
-       ============================================== */
-    :root {
-      --primary: #4285F4;
-      --primary-hover: #1A73E8;
-      --secondary: #7BAAF7;
-      --secondary-hover: #5B98F3;
-      --error: #EF5350;
-      --error-hover: #E53935;
-      --surface: #202124;
-      --background: #121212;
-      --text-on-primary: #FFFFFF;
-      --text-primary-light: #202124;
-      --pure-black: #000000;
-      --text-muted: #9AA0A6;
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
-      --radius-xl: 24px;
-      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
-      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
-      --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.5);
-      --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-      --max-width: 1200px;
-    }
-
-    /* ==============================================
-       UTILITY CLASSES
-       ============================================== */
-    .container {
-      width: 100%;
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    .section {
-      padding: 96px 0;
-    }
-
-    .section-label {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--primary);
-      margin-bottom: 12px;
-    }
-
-    .section-title {
-      font-size: clamp(1.75rem, 4vw, 2.5rem);
-      font-weight: 700;
-      line-height: 1.2;
-      margin-bottom: 16px;
-    }
-
-    .section-subtitle {
-      font-size: 1.05rem;
-      color: var(--text-muted);
-      max-width: 600px;
-      line-height: 1.7;
-    }
-
-    .section-header {
-      text-align: center;
-      margin-bottom: 64px;
-    }
-
-    .section-header .section-subtitle {
-      margin: 0 auto;
-    }
-
-    /* ==============================================
-       BUTTONS
-       ============================================== */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 14px 28px;
-      font-family: inherit;
-      font-size: 1rem;
-      font-weight: 600;
-      border: none;
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      transition: all var(--transition);
-      white-space: nowrap;
-    }
-
-    .btn-primary {
-      background-color: var(--primary);
-      color: var(--text-on-primary);
-      box-shadow: 0 2px 8px rgba(66, 133, 244, 0.3);
-    }
-
-    .btn-primary:hover,
-    .btn-primary:focus-visible {
-      background-color: var(--primary-hover);
-      box-shadow: 0 4px 16px rgba(66, 133, 244, 0.45);
-      transform: translateY(-1px);
-    }
-
-    .btn-primary:active {
-      transform: translateY(0);
-    }
-
-    .btn-outline {
-      background-color: transparent;
-      color: var(--primary);
-      border: 2px solid var(--primary);
-    }
-
-    .btn-outline:hover,
-    .btn-outline:focus-visible {
-      background-color: rgba(66, 133, 244, 0.1);
-    }
-
-    .btn svg {
-      width: 20px;
-      height: 20px;
-      flex-shrink: 0;
-    }
-
-    .btn-large {
-      padding: 16px 36px;
-      font-size: 1.1rem;
-      border-radius: var(--radius-md);
-    }
-
-    /* ==============================================
-       HEADER / NAVIGATION
-       ============================================== */
-    .header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 1000;
-      background-color: rgba(18, 18, 18, 0.85);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border-subtle);
-      transition: background-color var(--transition);
-    }
-
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 64px;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: #FFFFFF;
-    }
-
-    .logo-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: var(--radius-sm);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .logo-icon img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      gap: 32px;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 28px;
-    }
-
-    .nav-link {
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      transition: color var(--transition);
-      position: relative;
-    }
-
-    .nav-link:hover,
-    .nav-link:focus-visible {
-      color: #FFFFFF;
-    }
-
-    .nav-link::after {
-      content: '';
-      position: absolute;
-      bottom: -4px;
-      left: 0;
-      width: 0;
-      height: 2px;
-      background-color: var(--primary);
-      transition: width var(--transition);
-    }
-
-    .nav-link:hover::after {
-      width: 100%;
-    }
-
-    .nav-link-back {
-      color: var(--secondary);
-      padding-right: 20px;
-      border-right: 1px solid var(--border-subtle);
-    }
-
-    .nav-link-back:hover {
-      color: #FFFFFF;
-    }
-
-    .nav-link-back::after {
-      display: none;
-    }
-
-    .header .btn {
-      padding: 10px 20px;
-      font-size: 0.875rem;
-    }
-
-    /* Mobile menu toggle */
-    .menu-toggle {
-      display: none;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 8px;
-      color: #FFFFFF;
-    }
-
-    .menu-toggle svg {
-      width: 24px;
-      height: 24px;
-    }
-
-    /* ==============================================
-       HERO SECTION
-       ============================================== */
-    .hero {
-      padding-top: 140px;
-      padding-bottom: 100px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    /* Subtle radial glow behind hero */
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: -200px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 800px;
-      height: 800px;
-      background: radial-gradient(circle, rgba(66, 133, 244, 0.08) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .hero-inner {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 60px;
-      align-items: center;
-      position: relative;
-    }
-
-    .hero-content {
-      max-width: 540px;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      background-color: rgba(66, 133, 244, 0.12);
-      border: 1px solid rgba(66, 133, 244, 0.2);
-      border-radius: 100px;
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--secondary);
-      margin-bottom: 24px;
-    }
-
-    .hero-badge-dot {
-      width: 6px;
-      height: 6px;
-      background-color: var(--primary);
-      border-radius: 50%;
-    }
-
-    .hero-title {
-      font-size: clamp(2.25rem, 5vw, 3.25rem);
-      font-weight: 800;
-      line-height: 1.15;
-      margin-bottom: 20px;
-      letter-spacing: -0.02em;
-    }
-
-    .hero-title .highlight {
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .hero-description {
-      font-size: 1.1rem;
-      color: var(--text-muted);
-      line-height: 1.7;
-      margin-bottom: 36px;
-      max-width: 460px;
-    }
-
-    .hero-actions {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .hero-stats {
-      display: flex;
-      gap: 40px;
-      margin-top: 48px;
-      padding-top: 32px;
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    .hero-stat-value {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: #FFFFFF;
-    }
-
-    .hero-stat-label {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-
-    /* Phone mockup placeholder */
-    .hero-visual {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      position: relative;
-    }
-
-    .hero-img {
-      width: 300px;
-      border-radius: var(--radius-xl);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 80px rgba(66, 133, 244, 0.1);
-      display: block;
-    }
-
-    /* ==============================================
-       FEATURES SECTION
-       ============================================== */
-    .features {
-      background-color: var(--background);
-    }
-
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-
-    .feature-card {
-      background-color: var(--surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 32px;
-      transition: all var(--transition);
-    }
-
-    .feature-card:hover {
-      border-color: rgba(66, 133, 244, 0.2);
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-md);
-    }
-
-    .feature-icon {
-      width: 48px;
-      height: 48px;
-      background: rgba(66, 133, 244, 0.1);
-      border-radius: var(--radius-md);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 20px;
-      font-size: 1.3rem;
-    }
-
-    .feature-title {
-      font-size: 1.1rem;
-      font-weight: 600;
-      margin-bottom: 10px;
-      color: #FFFFFF;
-    }
-
-    .feature-description {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      line-height: 1.6;
-    }
-
-    /* ==============================================
-       WHY SALAHMATE SECTION
-       ============================================== */
-    .why-section {
-      background-color: var(--surface);
-    }
-
-    .why-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 48px;
-      align-items: center;
-    }
-
-    .why-content .section-subtitle {
-      margin-bottom: 36px;
-    }
-
-    .why-list {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .why-item {
-      display: flex;
-      gap: 16px;
-      align-items: flex-start;
-    }
-
-    .why-item-icon {
-      width: 40px;
-      height: 40px;
-      min-width: 40px;
-      background: rgba(66, 133, 244, 0.1);
-      border-radius: var(--radius-sm);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--primary);
-    }
-
-    .why-item-icon svg {
-      width: 20px;
-      height: 20px;
-    }
-
-    .why-item-text h4 {
-      font-size: 1rem;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    .why-item-text p {
-      font-size: 0.875rem;
-      color: var(--text-muted);
-      line-height: 1.6;
-    }
-
-    .why-visual {
-      display: flex;
-      justify-content: center;
-    }
-
-    .why-card-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      width: 100%;
-      max-width: 400px;
-    }
-
-    .why-card {
-      background-color: var(--background);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 24px;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      transition: all var(--transition);
-    }
-
-    .why-card:hover {
-      border-color: rgba(66, 133, 244, 0.2);
-    }
-
-    .why-card-icon {
-      width: 44px;
-      height: 44px;
-      min-width: 44px;
-      background: rgba(66, 133, 244, 0.1);
-      border-radius: var(--radius-sm);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.2rem;
-    }
-
-    .why-card-title {
-      font-size: 0.95rem;
-      font-weight: 600;
-    }
-
-    .why-card-desc {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    /* ==============================================
-       SCREENSHOTS SECTION
-       ============================================== */
-    .screenshots {
-      background-color: var(--background);
-    }
-
-    .screenshots-scroll {
-      display: flex;
-      gap: 28px;
-      justify-content: center;
-      flex-wrap: wrap;
-      padding-bottom: 16px;
-    }
-
-
-
-    .screenshot-item {
-      flex-shrink: 0;
-      width: 260px;
-      height: auto;
-      background: var(--surface);
-      border: 2px solid var(--border-subtle);
-      border-radius: var(--radius-xl);
-      overflow: hidden;
-      scroll-snap-align: center;
-      transition: all var(--transition);
-      position: relative;
-    }
-
-    .screenshot-item:hover {
-      border-color: rgba(66, 133, 244, 0.3);
-      transform: translateY(-6px) scale(1.02);
-      box-shadow: 0 12px 40px rgba(66, 133, 244, 0.15);
-    }
-
-    .screenshot-item img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .screenshot-label {
-      text-align: center;
-      padding: 14px 12px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      background: var(--surface);
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    /* ==============================================
-       TRUST SECTION
-       ============================================== */
-    .trust {
-      background-color: var(--surface);
-    }
-
-    .trust-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-
-    .trust-card {
-      text-align: center;
-      padding: 40px 32px;
-      background: var(--background);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      transition: all var(--transition);
-    }
-
-    .trust-card:hover {
-      border-color: rgba(66, 133, 244, 0.2);
-    }
-
-    .trust-icon {
-      width: 56px;
-      height: 56px;
-      margin: 0 auto 20px;
-      background: rgba(66, 133, 244, 0.1);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .trust-icon svg {
-      width: 28px;
-      height: 28px;
-      color: var(--primary);
-    }
-
-    .trust-title {
-      font-size: 1.1rem;
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
-
-    .trust-description {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      line-height: 1.6;
-    }
-
-    .trust-policy-link {
-      color: var(--primary);
-      font-weight: 600;
-      font-size: 0.875rem;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      transition: color var(--transition);
-    }
-
-    .trust-policy-link:hover {
-      color: var(--secondary);
-    }
-
-    /* ==============================================
-       CTA SECTION
-       ============================================== */
-    .cta {
-      background-color: var(--background);
-      text-align: center;
-    }
-
-    .cta-inner {
-      max-width: 700px;
-      margin: 0 auto;
-      padding: 72px 40px;
-      background: linear-gradient(135deg, rgba(66, 133, 244, 0.08) 0%, rgba(123, 170, 247, 0.04) 100%);
-      border: 1px solid rgba(66, 133, 244, 0.15);
-      border-radius: var(--radius-xl);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .cta-inner::before {
-      content: '';
-      position: absolute;
-      top: -100px;
-      right: -100px;
-      width: 300px;
-      height: 300px;
-      background: radial-gradient(circle, rgba(66, 133, 244, 0.06) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .cta-title {
-      font-size: clamp(1.5rem, 3.5vw, 2rem);
-      font-weight: 700;
-      margin-bottom: 16px;
-      position: relative;
-    }
-
-    .cta-subtitle {
-      font-size: 1.05rem;
-      color: var(--text-muted);
-      margin-bottom: 32px;
-      line-height: 1.7;
-      position: relative;
-    }
-
-    .cta .btn {
-      position: relative;
-    }
-
-    .cta-icon {
-      width: 72px;
-      height: 72px;
-      border-radius: var(--radius-lg);
-      margin: 0 auto 24px;
-      box-shadow: 0 4px 20px rgba(66, 133, 244, 0.2);
-    }
-
-    /* ==============================================
-       FOOTER
-       ============================================== */
-    .footer {
-      background-color: var(--surface);
-      border-top: 1px solid var(--border-subtle);
-      padding: 48px 0 32px;
-    }
-
-    .footer-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 24px;
-    }
-
-    .footer-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .footer-brand .logo-icon {
-      width: 32px;
-      height: 32px;
-    }
-
-    .footer-brand-name {
-      font-weight: 600;
-      font-size: 1rem;
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 24px;
-      align-items: center;
-    }
-
-    .footer-link {
-      font-size: 0.875rem;
-      color: var(--text-muted);
-      transition: color var(--transition);
-    }
-
-    .footer-link:hover {
-      color: #FFFFFF;
-    }
-
-    .footer-bottom {
-      text-align: center;
-      margin-top: 32px;
-      padding-top: 24px;
-      border-top: 1px solid var(--border-subtle);
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    /* ==============================================
-       SCROLL ANIMATIONS
-       ============================================== */
-    .fade-up {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-
-    .fade-up.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Stagger children */
-    .stagger-children .fade-up:nth-child(1) { transition-delay: 0.05s; }
-    .stagger-children .fade-up:nth-child(2) { transition-delay: 0.1s; }
-    .stagger-children .fade-up:nth-child(3) { transition-delay: 0.15s; }
-    .stagger-children .fade-up:nth-child(4) { transition-delay: 0.2s; }
-    .stagger-children .fade-up:nth-child(5) { transition-delay: 0.25s; }
-    .stagger-children .fade-up:nth-child(6) { transition-delay: 0.3s; }
-    .stagger-children .fade-up:nth-child(7) { transition-delay: 0.35s; }
-
-    /* ==============================================
-       RESPONSIVE STYLES
-       ============================================== */
-
-    /* Tablet */
-    @media (max-width: 1024px) {
-      .hero-inner {
-        grid-template-columns: 1fr;
-        gap: 48px;
-        text-align: center;
-      }
-
-      .hero-content {
-        max-width: 600px;
-        margin: 0 auto;
-      }
-
-      .hero-description {
-        max-width: 100%;
-        margin-left: auto;
-        margin-right: auto;
-      }
-
-      .hero-actions {
-        justify-content: center;
-      }
-
-      .hero-stats {
-        justify-content: center;
-      }
-
-      .hero-visual {
-        order: -1;
-      }
-
-      .hero-img {
-        width: 240px;
-      }
-
-      .features-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .why-grid {
-        grid-template-columns: 1fr;
-        gap: 40px;
-      }
-
-      .why-content {
-        text-align: center;
-      }
-
-      .why-content .section-subtitle {
-        margin-left: auto;
-        margin-right: auto;
-      }
-
-      .why-list {
-        max-width: 480px;
-        margin: 0 auto;
-      }
-
-      .trust-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    /* Mobile */
-    @media (max-width: 640px) {
-      .section {
-        padding: 64px 0;
-      }
-
-      .container {
-        padding: 0 16px;
-      }
-
-      .nav-links {
-        display: none;
-      }
-
-      .menu-toggle {
-        display: flex;
-      }
-
-      /* Mobile nav overlay */
-      .nav-links.open {
-        display: flex;
-        flex-direction: column;
-        position: fixed;
-        top: 64px;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: var(--background);
-        padding: 24px;
-        gap: 16px;
-        z-index: 999;
-        animation: fadeIn 0.2s ease;
-      }
-
-      .nav-links.open .nav-link {
-        font-size: 1.1rem;
-        padding: 12px 0;
-        border-bottom: 1px solid var(--border-subtle);
-      }
-
-      @keyframes fadeIn {
-        from { opacity: 0; }
-        to { opacity: 1; }
-      }
-
-      .hero {
-        padding-top: 100px;
-        padding-bottom: 64px;
-      }
-
-      .hero-title {
-        font-size: clamp(1.75rem, 7vw, 2.5rem);
-      }
-
-      .hero-stats {
-        gap: 24px;
-      }
-
-      .hero-stat-value {
-        font-size: 1.25rem;
-      }
-
-      .features-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .trust-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .screenshot-item {
-        width: 220px;
-      }
-
-      .footer-inner {
-        flex-direction: column;
-        text-align: center;
-      }
-
-      .footer-links {
-        flex-direction: column;
-        gap: 12px;
-      }
-
-      .cta-inner {
-        padding: 48px 24px;
-      }
-
-      .hero-img {
-        width: 200px;
-      }
-    }
-
-    /* Focus visible for accessibility */
-    :focus-visible {
-      outline: 2px solid var(--primary);
-      outline-offset: 2px;
-    }
-
-    /* Reduced motion */
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-      .fade-up {
-        opacity: 1;
-        transform: none;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SalahMate: Quran & Prayers</title>
+<meta name="description" content="SalahMate: prayer times and adhan, the Quran in three riwayat with audio and tafsir, hifdh mode, adhkar, Qibla and widgets. Works offline, in 7 languages.">
+<meta name="theme-color" content="#070c20">
+<meta property="og:title" content="SalahMate: Quran & Prayers">
+<meta property="og:description" content="By Muslims, for Muslims. Prayer times, the Quran in three riwayat, hifdh mode, adhkar and Qibla. Works offline.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jesser.is-a.dev/app_page.html">
+<meta property="og:image" content="https://jesser.is-a.dev/images/salahmate/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/salahmate/icon-256.png" type="image/png">
+<link rel="apple-touch-icon" href="images/salahmate/icon-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0}
+:root{
+  --sky-top:#070c20;--sky-mid:#16307a;--sky-low:#0a1434;--deep:#0b1636;
+  --ink:#f3f5ff;--mute:#b4bedf;--dim:#8590b8;
+  --gold:#f5c26b;--gold-soft:#ffe1a8;--blue:#3a7bf2;--blue-hi:#5b93ff;
+  --card:rgba(255,255,255,.06);--edge:rgba(255,255,255,.12);
+  --r-xl:32px;--r-lg:24px;--r-md:16px;
+  --f:'Readex Pro',system-ui,'Segoe UI',Tahoma,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --wrap:min(1200px,100% - clamp(1.5rem,6vw,5rem));
+  color-scheme:dark;
+}
+html{scroll-behavior:smooth;scroll-padding-top:6rem}
+body{font:400 clamp(1rem,.96rem + .2vw,1.08rem)/1.7 var(--f);color:var(--ink);background:var(--sky-top);overflow-x:hidden}
+::selection{background:var(--gold);color:#241800}
+a{color:inherit;text-underline-offset:.2em}
+img{max-width:100%;height:auto;display:block}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
+html{scrollbar-color:#24407f var(--sky-top)}
+.wrap{width:var(--wrap);margin-inline:auto}
+.skip{position:absolute;inset-inline-start:1rem;top:-4rem;background:var(--gold);color:#241800;padding:.6rem 1rem;border-radius:12px;font-weight:700;z-index:100}
+.skip:focus{top:1rem}
+:lang(ar) body,:lang(ar){line-height:1.85}
+:lang(ar) h1,:lang(ar) h2,:lang(ar) h3{letter-spacing:0;line-height:1.3}
+
+/* Night sky: the store art's world */
+.night{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,var(--sky-top) 0%,#0f2257 45%,var(--sky-mid) 75%,var(--sky-low) 100%)}
+.night::before{content:"";position:absolute;inset:0;z-index:-2;background:url(images/salahmate/rosette.png) 0 0/170px 170px;opacity:.06;-webkit-mask-image:linear-gradient(#000 20%,transparent 85%);mask-image:linear-gradient(#000 20%,transparent 85%)}
+.stars{position:absolute;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(1.4px 1.4px at 12% 18%,#fff8,transparent 60%),radial-gradient(1.2px 1.2px at 28% 8%,#fff9,transparent 60%),radial-gradient(1.8px 1.8px at 44% 22%,#fffb,transparent 60%),radial-gradient(1.2px 1.2px at 63% 12%,#fff8,transparent 60%),radial-gradient(1.6px 1.6px at 78% 30%,#fffa,transparent 60%),radial-gradient(1.2px 1.2px at 90% 10%,#fff8,transparent 60%),radial-gradient(1.4px 1.4px at 8% 42%,#fff7,transparent 60%),radial-gradient(1.2px 1.2px at 55% 38%,#fff6,transparent 60%),radial-gradient(1.6px 1.6px at 35% 48%,#fff6,transparent 60%),radial-gradient(1.2px 1.2px at 84% 50%,#fff6,transparent 60%);
+ animation:twinkle 6s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.55}}
+.sparkle{position:absolute;width:14px;height:14px;z-index:-1;background:var(--gold-soft);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);animation:spark 4s ease-in-out infinite;opacity:.85}
+@keyframes spark{50%{transform:scale(.6) rotate(20deg);opacity:.4}}
+.glow{position:absolute;z-index:-1;inset:auto 5% 10% 5%;height:55%;background:radial-gradient(closest-side,rgba(214,150,70,.28),transparent);pointer-events:none}
+.moon{position:absolute;z-index:-1;inset-inline-end:clamp(1rem,8vw,9rem);top:clamp(5.5rem,10vw,7.5rem);width:clamp(56px,7vw,96px);filter:drop-shadow(0 0 24px rgba(255,214,140,.65))}
+.skyline{position:absolute;z-index:-1;inset-inline:0;bottom:-1px;aspect-ratio:1080/870;max-height:62%;width:100%;background:var(--deep);-webkit-mask:url(images/salahmate/mosque_silhouette.webp) top center/100% auto no-repeat;mask:url(images/salahmate/mosque_silhouette.webp) top center/100% auto no-repeat;opacity:.95}
+
+/* Nav */
+.nav{position:sticky;top:clamp(.6rem,1.5vw,1rem);z-index:50;margin-top:clamp(.6rem,1.5vw,1rem)}
+.nav .bar{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.5rem;padding-inline-start:.8rem;border-radius:22px;background:rgba(9,16,44,.72);border:1px solid var(--edge);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 40px -24px rgba(0,0,0,.8)}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.1rem;text-decoration:none}
+.brand img{width:2.3rem;height:2.3rem;border-radius:10px}
+.nav nav{display:flex;align-items:center;gap:.4rem}
+.nav .links{display:flex;gap:.1rem;list-style:none;padding:0}
+.nav .links a{display:block;padding:.5rem .85rem;border-radius:12px;text-decoration:none;color:var(--mute);font-weight:500;font-size:.95rem}
+.nav .links a:hover{color:var(--ink);background:rgba(255,255,255,.07)}
+.langs{display:flex;padding:.25rem;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid var(--edge)}
+.langs button{font:600 .85rem var(--f);color:var(--mute);background:none;border:0;border-radius:10px;padding:.4rem .65rem;cursor:pointer;min-width:2.6rem}
+.langs button[aria-pressed=true]{background:var(--ink);color:#0a1434}
+.langs button:hover:not([aria-pressed=true]){color:var(--ink)}
+
+/* Buttons: rounded rectangles in the app's blue */
+.btn{display:inline-flex;align-items:center;gap:.7rem;padding:.8rem 1.3rem;border-radius:16px;font:600 1rem var(--f);text-decoration:none;color:#fff;background:var(--blue);box-shadow:0 14px 30px -12px rgba(58,123,242,.8),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);background:var(--blue-hi)}
+.btn svg{width:1.5rem;height:1.5rem;flex:none}
+.btn .two{display:grid;line-height:1.15;text-align:start}
+.btn .two small{font-size:.72rem;font-weight:500;opacity:.85}
+.btn.ghost{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px var(--edge)}
+.btn.ghost:hover{background:rgba(255,255,255,.14)}
+.btn.sm{padding:.55rem .9rem;border-radius:12px;font-size:.92rem}
+
+/* Hero */
+.hero{padding-block:clamp(2.5rem,7vw,5rem) clamp(9rem,20vw,16rem)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,4rem);align-items:center}
+.app-icon{width:clamp(72px,9vw,104px);border-radius:24%;box-shadow:0 18px 40px -14px rgba(0,0,0,.8);margin-bottom:1.4rem}
+h1{font-weight:700;font-size:clamp(3rem,2rem + 5vw,5.6rem);line-height:1;letter-spacing:-.03em}
+.tagline{display:block;color:var(--gold);font-weight:600;font-size:clamp(1.4rem,1.1rem + 1.6vw,2.4rem);line-height:1.2;margin-top:.5rem;letter-spacing:-.01em}
+.hero p.desc{color:var(--mute);max-width:52ch;margin-top:1.3rem;font-size:clamp(1.02rem,.98rem + .3vw,1.18rem)}
+.cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.9rem}
+.facts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.6rem;padding:0;list-style:none}
+.facts li{display:inline-flex;align-items:center;gap:.45rem;padding:.4rem .85rem;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid var(--edge);font-size:.9rem;color:var(--ink)}
+.facts li::before{content:"";width:.45rem;height:.45rem;border-radius:2px;background:var(--gold);transform:rotate(45deg)}
+.phones{position:relative;aspect-ratio:1/1.02;width:min(100%,540px);justify-self:center}
+.ph{position:absolute;width:42%;aspect-ratio:9/19.5;border-radius:clamp(20px,3vw,32px);padding:clamp(4px,.55vw,7px);background:linear-gradient(160deg,#2a3460,#11183a);box-shadow:0 40px 70px -25px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.15)}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:inherit}
+.ph.a{inset-inline-start:0;top:12%;transform:rotate(-6deg)}
+.ph.b{inset-inline-start:29%;top:0;z-index:2}
+.ph.c{inset-inline-end:0;top:12%;transform:rotate(6deg)}
+
+/* Sections */
+section{padding-block:clamp(4rem,9vw,7rem)}
+.title{max-width:44rem;margin-bottom:clamp(2rem,5vw,3.5rem)}
+h2{font-weight:700;font-size:clamp(2rem,1.4rem + 2.6vw,3.3rem);line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+h2 .g{color:var(--gold)}
+.title p{color:var(--mute);margin-top:.8rem;font-size:1.08rem}
+.feature{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(1.8rem,5vw,5rem);align-items:center}
+.feature+.feature{margin-top:clamp(3rem,8vw,6rem)}
+.feature:nth-of-type(even) .shot{order:2}
+.shot{position:relative;justify-self:center;width:min(100%,330px)}
+.shot::before{content:"";position:absolute;inset:10% -18%;z-index:-1;background:radial-gradient(closest-side,rgba(58,123,242,.45),transparent)}
+.shot img{border-radius:var(--r-lg);box-shadow:0 40px 70px -30px rgba(0,0,0,.9)}
+.feature h3{font-weight:700;font-size:clamp(1.6rem,1.2rem + 1.6vw,2.4rem);line-height:1.15;letter-spacing:-.02em}
+.feature p{color:var(--mute);margin-top:1rem;max-width:54ch;font-size:clamp(1.02rem,.98rem + .25vw,1.15rem)}
+.mark{display:inline-flex;align-items:center;justify-content:center;width:2.8rem;height:2.8rem;border-radius:14px;background:rgba(245,194,107,.14);border:1px solid rgba(245,194,107,.35);color:var(--gold);margin-bottom:1.1rem}
+.mark svg{width:1.4rem;height:1.4rem}
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(1rem,2vw,1.4rem);margin-top:clamp(3rem,8vw,6rem)}
+.panel{border-radius:var(--r-xl);background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid var(--edge);padding:clamp(1.2rem,2.5vw,1.8rem);display:flex;flex-direction:column;gap:1rem;overflow:hidden}
+.panel img{border-radius:var(--r-md);margin-inline:auto;width:min(100%,260px)}
+.panel h3{font-size:1.35rem;font-weight:700;line-height:1.25}
+.panel p{color:var(--mute);font-size:.98rem}
+.minis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:clamp(1rem,2vw,1.4rem);margin-top:clamp(1rem,2vw,1.4rem)}
+.mini{border-radius:var(--r-lg);border:1px solid var(--edge);background:var(--card);padding:clamp(1.2rem,2.4vw,1.6rem)}
+.mini h3{font-size:1.15rem;font-weight:700}
+.mini p{color:var(--mute);margin-top:.35rem;font-size:.96rem}
+
+/* Gallery */
+.gallery{display:flex;gap:clamp(.8rem,1.5vw,1.1rem);overflow-x:auto;scroll-snap-type:x mandatory;padding-block:.5rem 1.2rem;padding-inline:max((100% - 1200px)/2,clamp(.75rem,3vw,2.5rem));scrollbar-width:thin}
+.gallery img{flex:0 0 clamp(170px,20vw,240px);width:clamp(170px,20vw,240px);border-radius:var(--r-md);scroll-snap-align:center;box-shadow:0 24px 40px -24px rgba(0,0,0,.9);transition:transform .5s var(--ease)}
+.gallery img:hover{transform:translateY(-6px)}
+
+/* Why */
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:clamp(1rem,2vw,1.4rem);list-style:none;padding:0}
+.why li{border-radius:var(--r-lg);padding:clamp(1.3rem,2.6vw,1.8rem);background:var(--card);border:1px solid var(--edge)}
+.why b{display:block;font-size:1.2rem;font-weight:700;color:var(--gold);line-height:1.3}
+.why span{display:block;color:var(--mute);margin-top:.4rem}
+
+/* Closing */
+.closing{padding-block:clamp(5rem,10vw,8rem) clamp(12rem,26vw,20rem);text-align:center}
+.closing .app-icon{margin-inline:auto}
+.closing h2{max-width:24ch;margin-inline:auto}
+.closing .cta{justify-content:center}
+
+footer{background:var(--deep);padding-block:2rem 2.5rem;color:var(--dim);font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between;align-items:center}
+footer ul{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;list-style:none;padding:0}
+footer a{color:var(--mute);text-decoration:none}
+footer a:hover{color:var(--ink);text-decoration:underline}
+
+@media (max-width:900px){
+  .hero-grid,.feature{grid-template-columns:1fr}
+  .feature:nth-of-type(even) .shot{order:0}
+  .shot{width:min(100%,300px)}
+  .nav .links{display:none}
+}
+@media (max-width:480px){.brand span{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
-
 <body>
-  <!-- ============================================
-       HEADER
-       ============================================ -->
-  <header class="header" role="banner">
-    <div class="container header-inner">
-      <a href="index.html" class="logo" aria-label="SalahMate — Back to Jesser Hamdi's portfolio">
-        <span class="logo-icon"><img src="images/salahMate.png" alt="SalahMate icon" width="36" height="36" /></span>
-        <span>SalahMate</span>
-      </a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="gp" viewBox="0 0 24 24"><path fill="#00d4ff" d="M3.6 2.2c-.3.3-.4.7-.4 1.2v17.2c0 .5.1.9.4 1.2l9.6-9.8z"/><path fill="#ffce00" d="m16.4 15.2-3.2-3.2 3.2-3.2 3.7 2.1c1.1.6 1.1 1.6 0 2.2z"/><path fill="#ff3a44" d="M16.4 15.2 13.2 12l-9.6 9.8c.4.4 1 .4 1.6.1z"/><path fill="#00f076" d="M16.4 8.8 5.2 2.4c-.7-.4-1.3-.3-1.6.1l9.6 9.5z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5Z"/><path d="M12 6v14"/></symbol>
+  <symbol id="i-head" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+</svg>
+<a class="skip" href="#features" data-t="skip">Skip to features</a>
 
-      <nav class="nav" role="navigation" aria-label="Main navigation">
-        <ul class="nav-links" id="navLinks">
-          <li><a href="index.html" class="nav-link nav-link-back">← Portfolio</a></li>
-          <li><a href="#features" class="nav-link">Features</a></li>
-          <li><a href="#why" class="nav-link">Why SalahMate</a></li>
-          <li><a href="#screenshots" class="nav-link">Screenshots</a></li>
-          <li><a href="#trust" class="nav-link">Trust</a></li>
+<div class="night">
+  <div class="stars" aria-hidden="true"></div>
+  <i class="sparkle" style="top:16%;inset-inline-start:8%" aria-hidden="true"></i>
+  <i class="sparkle" style="top:34%;inset-inline-start:46%;animation-delay:-1.5s;width:10px;height:10px" aria-hidden="true"></i>
+  <i class="sparkle" style="top:9%;inset-inline-start:62%;animation-delay:-3s;width:11px;height:11px" aria-hidden="true"></i>
+  <div class="glow" aria-hidden="true"></div>
+  <svg class="moon" viewBox="0 0 100 100" aria-hidden="true"><path fill="#ffe3a6" d="M62 8a44 44 0 1 0 30 70A40 40 0 1 1 62 8Z"/></svg>
+  <div class="skyline" aria-hidden="true"></div>
+
+  <header class="nav wrap">
+    <div class="bar">
+      <a class="brand" href="#top"><img src="images/salahmate/icon-256.png" alt="" width="256" height="256"><span>SalahMate</span></a>
+      <nav aria-label="Page">
+        <ul class="links">
+          <li><a href="#features" data-t="navFeatures">Features</a></li>
+          <li><a href="#why" data-t="navWhy">Why SalahMate</a></li>
+          <li><a href="index.html" data-t="navMaker">The developer</a></li>
         </ul>
-
-        <a href="https://play.google.com/store/apps/details?id=com.GroveReaper.salahmate.salahmate&hl=en"
-           class="btn btn-primary"
-           target="_blank"
-           rel="noopener noreferrer"
-           aria-label="Download SalahMate on Google Play">
-          <!-- Google Play icon -->
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.199l2.302 2.302a1 1 0 0 1 0 1.38l-2.302 2.302L15.2 12l2.498-2.492zM5.864 3.658L16.8 9.99l-2.302 2.302-8.634-8.634z"/>
-          </svg>
-          Download
-        </a>
-
-        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <line x1="3" y1="6" x2="21" y2="6"/>
-            <line x1="3" y1="12" x2="21" y2="12"/>
-            <line x1="3" y1="18" x2="21" y2="18"/>
-          </svg>
-        </button>
+        <div class="langs" role="group" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="ar" aria-pressed="false" lang="ar">عربي</button>
+          <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+        </div>
       </nav>
     </div>
   </header>
 
-  <main>
-    <!-- ============================================
-         HERO SECTION
-         ============================================ -->
-    <section class="hero" id="hero">
-      <div class="container hero-inner">
-        <div class="hero-content">
-          <div class="hero-badge fade-up">
-            <span class="hero-badge-dot" aria-hidden="true"></span>
-            Available on Android
+  <main id="top">
+    <div class="wrap hero">
+      <div class="hero-grid">
+        <div>
+          <img class="app-icon" src="images/salahmate/icon-512.png" alt="SalahMate icon" width="512" height="512">
+          <h1>SalahMate<span class="tagline" data-t="tagline">By Muslims, for Muslims</span></h1>
+          <p class="desc" data-t="intro">A complete Islamic companion. Prayer times wherever you are, the full Quran in three riwayat, your adhkar and duas, and tools for memorising the Quran, all in one calm app that works offline.</p>
+          <div class="cta">
+            <a class="btn" href="https://play.google.com/store/apps/details?id=com.GroveReaper.salahmate.salahmate" target="_blank" rel="noopener"><svg><use href="#gp"/></svg><span class="two"><small data-t="getIt">Get it on</small>Google Play</span></a>
           </div>
-
-          <h1 class="hero-title fade-up">
-            Your Companion for<br/>
-            <span class="highlight">Salah &amp; Quran</span>
-          </h1>
-
-          <p class="hero-description fade-up">
-            A beautifully simple Islamic app with Quran recitations, Tafsir, prayer times, Qibla direction, and daily Adhkar — designed for focus and khushu'.
-          </p>
-
-          <div class="hero-actions fade-up">
-            <a href="https://play.google.com/store/apps/details?id=com.GroveReaper.salahmate.salahmate&hl=en"
-               class="btn btn-primary btn-large"
-               target="_blank"
-               rel="noopener noreferrer"
-               aria-label="Download SalahMate on Google Play">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.199l2.302 2.302a1 1 0 0 1 0 1.38l-2.302 2.302L15.2 12l2.498-2.492zM5.864 3.658L16.8 9.99l-2.302 2.302-8.634-8.634z"/>
-              </svg>
-              Download on Google Play
-            </a>
-          </div>
-
-          <div class="hero-stats fade-up">
-            <div>
-              <div class="hero-stat-value">7+</div>
-              <div class="hero-stat-label">Core Features</div>
-            </div>
-            <div>
-              <div class="hero-stat-value">Free</div>
-              <div class="hero-stat-label">To download</div>
-            </div>
-            <div>
-              <div class="hero-stat-value">Offline</div>
-              <div class="hero-stat-label">Ready</div>
-            </div>
-          </div>
+          <ul class="facts">
+            <li data-t="f1">Works offline</li>
+            <li data-t="f2">No account needed</li>
+            <li data-t="f3">7 languages</li>
+          </ul>
         </div>
-
-        <div class="hero-visual fade-up">
-          <img src="images/1_home.webp"
-               alt="SalahMate home screen showing prayer times and quick access features"
-               class="hero-img"
-               loading="eager"
-               width="300" />
+        <div class="phones" aria-hidden="true">
+          <div class="ph a"><img src="images/salahmate/raw_03_quran.webp" alt="" width="720" height="1560"></div>
+          <div class="ph b"><img src="images/salahmate/raw_05_hifdh.webp" alt="" width="720" height="1560"></div>
+          <div class="ph c"><img src="images/salahmate/raw_02_adhan.webp" alt="" width="720" height="1560"></div>
         </div>
-      </div>
-    </section>
-
-    <!-- ============================================
-         FEATURES SECTION
-         ============================================ -->
-    <section class="features section" id="features">
-      <div class="container">
-        <div class="section-header fade-up">
-          <span class="section-label">Features</span>
-          <h2 class="section-title">Everything You Need,<br/>Nothing You Don't</h2>
-          <p class="section-subtitle">
-            SalahMate brings together the essential tools every Muslim needs — thoughtfully designed, distraction-free, and ready when you are.
-          </p>
-        </div>
-
-        <div class="features-grid stagger-children">
-          <!-- Feature 1: Quran -->
-          <div class="feature-card fade-up">
-            <div class="feature-icon" aria-hidden="true">📖</div>
-            <h3 class="feature-title">Quran with Recitations</h3>
-            <p class="feature-description">
-              Read the Holy Quran with multiple recitations and ayah-by-ayah audio playback for a deeply immersive experience.
-            </p>
-          </div>
-
-          <!-- Feature 2: Tafsir -->
-          <div class="feature-card fade-up">
-            <div class="feature-icon" aria-hidden="true">📜</div>
-            <h3 class="feature-title">Tafsir &amp; Asbab al-Nuzul</h3>
-            <p class="feature-description">
-              Understand the meaning behind every verse with detailed Tafsir and the reasons of revelation.
-            </p>
-          </div>
-
-          <!-- Feature 3: Prayer Times -->
-          <div class="feature-card fade-up">
-            <div class="feature-icon" aria-hidden="true">🕌</div>
-            <h3 class="feature-title">Prayer Times</h3>
-            <p class="feature-description">
-              Prayer times calculated on your phone from your location and the method you choose, with Adhan reminders.
-            </p>
-          </div>
-
-          <!-- Feature 4: Qibla -->
-          <div class="feature-card fade-up">
-            <div class="feature-icon" aria-hidden="true">🧭</div>
-            <h3 class="feature-title">Qibla Finder</h3>
-            <p class="feature-description">
-              Find the exact direction of the Qibla wherever you are with a smooth, reliable compass.
-            </p>
-          </div>
-
-          <!-- Feature 5: Adhkar -->
-          <div class="feature-card fade-up">
-            <div class="feature-icon" aria-hidden="true">🤲</div>
-            <h3 class="feature-title">Daily Adhkar</h3>
-            <p class="feature-description">
-              Morning and evening remembrances at your fingertips — build a consistent daily habit of dhikr.
-            </p>
-          </div>
-
-          <!-- Feature 6: Offline -->
-          <div class="feature-card fade-up">
-            <div class="feature-icon" aria-hidden="true">📡</div>
-            <h3 class="feature-title">Offline Support</h3>
-            <p class="feature-description">
-              Access core features without an internet connection — perfect for travel, the masjid, or anywhere.
-            </p>
-          </div>
-
-          <!-- Feature 7: Clean Interface -->
-          <div class="feature-card fade-up">
-            <div class="feature-icon" aria-hidden="true">✨</div>
-            <h3 class="feature-title">Clean Interface</h3>
-            <p class="feature-description">
-              A minimal, distraction-free design that helps you focus on what matters — your ibadah.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================
-         WHY SALAHMATE SECTION
-         ============================================ -->
-    <section class="why-section section" id="why">
-      <div class="container">
-        <div class="why-grid">
-          <div class="why-content">
-            <span class="section-label fade-up">Why SalahMate</span>
-            <h2 class="section-title fade-up">Built Different.<br/>Built with Care.</h2>
-            <p class="section-subtitle fade-up">
-              SalahMate isn't just another Islamic app. It's thoughtfully crafted to give you 
-              exactly what you need — without the clutter, without the noise.
-            </p>
-
-            <div class="why-list">
-              <div class="why-item fade-up">
-                <div class="why-item-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
-                  </svg>
-                </div>
-                <div class="why-item-text">
-                  <h4>Lightweight &amp; Fast</h4>
-                  <p>No bloat, no lag. SalahMate launches quickly and runs smoothly on any device.</p>
-                </div>
-              </div>
-
-              <div class="why-item fade-up">
-                <div class="why-item-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="10"/>
-                    <path d="M8 12l2 2 4-4"/>
-                  </svg>
-                </div>
-                <div class="why-item-text">
-                  <h4>No Unnecessary Clutter</h4>
-                  <p>Every screen serves a purpose. We removed the distractions so you can focus on ibadah.</p>
-                </div>
-              </div>
-
-              <div class="why-item fade-up">
-                <div class="why-item-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-                  </svg>
-                </div>
-                <div class="why-item-text">
-                  <h4>Built with Care</h4>
-                  <p>Designed with Islamic principles in mind — respectful, accurate, and made with sincerity.</p>
-                </div>
-              </div>
-
-              <div class="why-item fade-up">
-                <div class="why-item-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                  </svg>
-                </div>
-                <div class="why-item-text">
-                  <h4>Designed for Khushu'</h4>
-                  <p>A calm, focused environment that helps you connect deeply with your prayers and recitation.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="why-visual fade-up">
-            <div class="why-card-stack">
-              <div class="why-card">
-                <div class="why-card-icon" aria-hidden="true">⚡</div>
-                <div>
-                  <div class="why-card-title">Instant Launch</div>
-                  <div class="why-card-desc">Opens in under a second</div>
-                </div>
-              </div>
-              <div class="why-card">
-                <div class="why-card-icon" aria-hidden="true">🎯</div>
-                <div>
-                  <div class="why-card-title">Purpose-Driven</div>
-                  <div class="why-card-desc">Every feature serves your deen</div>
-                </div>
-              </div>
-              <div class="why-card">
-                <div class="why-card-icon" aria-hidden="true">🔒</div>
-                <div>
-                  <div class="why-card-title">Privacy First</div>
-                  <div class="why-card-desc">Your data stays yours</div>
-                </div>
-              </div>
-              <div class="why-card">
-                <div class="why-card-icon" aria-hidden="true">💎</div>
-                <div>
-                  <div class="why-card-title">Free at its core</div>
-                  <div class="why-card-desc">Prayer times, the Quran and adhkar are free; optional purchases remove ads</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================
-         SCREENSHOTS SECTION
-         ============================================ -->
-    <section class="screenshots section" id="screenshots">
-      <div class="container">
-        <div class="section-header fade-up">
-          <span class="section-label">Screenshots</span>
-          <h2 class="section-title">See SalahMate in Action</h2>
-          <p class="section-subtitle">
-            A clean, focused design that puts your ibadah front and center.
-          </p>
-        </div>
-
-        <div class="screenshots-scroll stagger-children">
-          <div class="screenshot-item fade-up">
-            <img src="images/1_home.webp" alt="SalahMate home screen" loading="lazy" width="260" />
-            <div class="screenshot-label">Home</div>
-          </div>
-          <div class="screenshot-item fade-up">
-            <img src="images/2_quran_page.webp" alt="SalahMate Quran surah list" loading="lazy" width="260" />
-            <div class="screenshot-label">Quran</div>
-          </div>
-          <div class="screenshot-item fade-up">
-            <img src="images/3_quran_viewer.webp" alt="SalahMate Quran reader view" loading="lazy" width="260" />
-            <div class="screenshot-label">Quran Reader</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================
-         TRUST SECTION
-         ============================================ -->
-    <section class="trust section" id="trust">
-      <div class="container">
-        <div class="section-header fade-up">
-          <span class="section-label">Trust &amp; Privacy</span>
-          <h2 class="section-title">Your Privacy Matters</h2>
-          <p class="section-subtitle">
-            SalahMate is built with integrity — respecting your data, your time, and your worship.
-          </p>
-        </div>
-
-        <div class="trust-grid stagger-children">
-          <div class="trust-card fade-up">
-            <div class="trust-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-              </svg>
-            </div>
-            <h3 class="trust-title">We never sell your data</h3>
-            <p class="trust-description">
-              SalahMate never sells your personal data, and your location stays on your phone. Ads, when shown, are served by Google AdMob, as our Privacy Policy explains.
-              <br/><br/>
-              <a href="https://lichg4e.github.io/SalahMate_privacy_policy/Privacy%20Policy%20for%20SalahMate.html"
-                 class="trust-policy-link">Read our Privacy Policy &rarr;</a>
-            </p>
-          </div>
-
-          <div class="trust-card fade-up">
-            <div class="trust-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"/>
-                <line x1="12" y1="8" x2="12" y2="12"/>
-                <line x1="12" y1="16" x2="12.01" y2="16"/>
-              </svg>
-            </div>
-            <h3 class="trust-title">You choose what to share</h3>
-            <p class="trust-description">
-              Use the app without an account. If you create one, only what is needed to sync your progress is stored, and you can delete it at any time.
-            </p>
-          </div>
-
-          <div class="trust-card fade-up">
-            <div class="trust-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"/>
-                <path d="M8 12l2 2 4-4"/>
-              </svg>
-            </div>
-            <h3 class="trust-title">Reliable Calculations</h3>
-            <p class="trust-description">
-              Prayer times are calculated with trusted, well-known algorithms to ensure accuracy you can depend on.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================
-         CTA SECTION
-         ============================================ -->
-    <section class="cta section" id="download">
-      <div class="container">
-        <div class="cta-inner fade-up">
-          <img src="images/salahMate.png" alt="SalahMate" class="cta-icon" width="72" height="72" />
-          <h2 class="cta-title">Strengthen Your Connection<br/>with Salah Today</h2>
-          <p class="cta-subtitle">
-            Join thousands of Muslims who use SalahMate for a more focused, meaningful worship experience.
-          </p>
-          <a href="https://play.google.com/store/apps/details?id=com.GroveReaper.salahmate.salahmate&hl=en"
-             class="btn btn-primary btn-large"
-             target="_blank"
-             rel="noopener noreferrer"
-             aria-label="Download SalahMate on Google Play">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.199l2.302 2.302a1 1 0 0 1 0 1.38l-2.302 2.302L15.2 12l2.498-2.492zM5.864 3.658L16.8 9.99l-2.302 2.302-8.634-8.634z"/>
-            </svg>
-            Download on Google Play
-          </a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ============================================
-       FOOTER
-       ============================================ -->
-  <footer class="footer" role="contentinfo">
-    <div class="container">
-      <div class="footer-inner">
-        <div class="footer-brand">
-          <span class="logo-icon"><img src="images/salahMate.png" alt="SalahMate icon" width="32" height="32" /></span>
-          <span class="footer-brand-name">SalahMate</span>
-        </div>
-
-        <div class="footer-links">
-          <a href="mailto:jhmobileapps.dev@gmail.com" class="footer-link">Contact</a>
-          <a href="https://lichg4e.github.io/SalahMate_privacy_policy/Privacy%20Policy%20for%20SalahMate.html"
-             class="footer-link">Privacy Policy</a>
-          <a href="https://lichg4e.github.io/SalahMate_privacy_policy/terms-of-service.html" class="footer-link">Terms</a>
-          <a href="https://lichg4e.github.io/SalahMate_privacy_policy/delete-account.html" class="footer-link">Delete account</a>
-          <a href="https://play.google.com/store/apps/details?id=com.GroveReaper.salahmate.salahmate&hl=en"
-             class="footer-link"
-             target="_blank"
-             rel="noopener noreferrer">Google Play</a>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        &copy; 2026 SalahMate. All rights reserved.
       </div>
     </div>
-  </footer>
+  </main>
+</div>
 
-  <!-- ============================================
-       JAVASCRIPT — Minimal, no dependencies
-       ============================================ -->
-  <script>
-    (function () {
-      'use strict';
+<div style="background:linear-gradient(180deg,var(--deep),#0a1230 30%,#0b1636)">
+  <section id="features">
+    <div class="wrap">
+      <div class="title"><h2 data-t="featTitle">Prayer, Quran and dhikr in <span class="g">one calm app</span></h2></div>
 
-      /* ----------------------------------------
-         Mobile Menu Toggle
-         ---------------------------------------- */
-      const menuToggle = document.getElementById('menuToggle');
-      const navLinks = document.getElementById('navLinks');
+      <article class="feature">
+        <div class="shot"><img data-shot="01_prayer" src="images/salahmate/en/01_prayer.webp" alt="" width="600" height="1200" loading="lazy"></div>
+        <div><span class="mark"><svg><use href="#i-clock"/></svg></span><h3 data-t="t1">Prayer times and adhan</h3><p data-t="p1">Accurate prayer times for every city in the world, with the calculation method of your country chosen for you and support for high latitudes. A full-screen adhan you won't miss, even with the phone locked, plus reminders before each prayer and a countdown to the next one.</p></div>
+      </article>
+      <article class="feature">
+        <div class="shot"><img data-shot="03_masahef" src="images/salahmate/en/03_masahef.webp" alt="" width="600" height="1200" loading="lazy"></div>
+        <div><span class="mark"><svg><use href="#i-book"/></svg></span><h3 data-t="t2">The Quran in three riwayat</h3><p data-t="p2">Read the Mushaf in Hafs, Warsh or Qaloon, page by page as printed, or in a clear text view with the translation in your language under each ayah.</p></div>
+      </article>
+      <article class="feature">
+        <div class="shot"><img data-shot="04_listen" src="images/salahmate/en/04_listen.webp" alt="" width="600" height="1200" loading="lazy"></div>
+        <div><span class="mark"><svg><use href="#i-head"/></svg></span><h3 data-t="t3">Listen, read and understand</h3><p data-t="p3">Listen to renowned reciters, ayah by ayah or whole surahs, and download them for offline listening. Open any ayah for its tafsir: Ibn Kathir, al-Sa'di, al-Mukhtasar and more, with the reasons for revelation.</p></div>
+      </article>
+      <article class="feature">
+        <div class="shot"><img data-shot="05_hifdh" src="images/salahmate/en/05_hifdh.webp" alt="" width="600" height="1200" loading="lazy"></div>
+        <div><span class="mark"><svg><use href="#i-mic"/></svg></span><h3 data-t="t4">Hifdh mode</h3><p data-t="p4">Recite from memory and SalahMate follows your voice, hiding the words until you say them and marking what to review. It works on your phone, without sending your voice anywhere.</p></div>
+      </article>
 
-      if (menuToggle && navLinks) {
-        menuToggle.addEventListener('click', function () {
-          const isOpen = navLinks.classList.toggle('open');
-          menuToggle.setAttribute('aria-expanded', isOpen);
-        });
+      <div class="trio">
+        <article class="panel"><h3 data-t="t5">Home-screen widgets</h3><p data-t="p5">Next prayer with a live countdown, today's prayers, your prayer tracker and a verse of the day, right on your home screen.</p><img data-shot="06_widgets" src="images/salahmate/en/06_widgets.webp" alt="" width="600" height="1200" loading="lazy"></article>
+        <article class="panel"><h3 data-t="t6">Qibla compass and khitma planner</h3><p data-t="p6">Find the Qibla with a clear compass, and plan your khitma: choose how many days, and SalahMate tells you what to read each day.</p><img data-shot="07_qibla_khitma" src="images/salahmate/en/07_qibla_khitma.webp" alt="" width="600" height="1200" loading="lazy"></article>
+        <article class="panel"><h3 data-t="t7">Adhkar, duas and tasbih</h3><p data-t="p7">Morning, evening, after-prayer and bedtime adhkar with counters, the whole Fortress of the Muslim by topic, and a digital tasbih with beads you can slide.</p><img data-shot="08_dhikr" src="images/salahmate/en/08_dhikr.webp" alt="" width="600" height="1200" loading="lazy"></article>
+      </div>
+      <div class="minis">
+        <div class="mini"><h3 data-t="t8">Prayer and fasting tracker</h3><p data-t="p8">Mark your prayers and fasts, and see your days add up.</p></div>
+        <div class="mini"><h3 data-t="t9">Seven languages</h3><p data-t="p9">English, Arabic, French, Bengali, Indonesian, Turkish and Urdu, with right-to-left layouts for Arabic and Urdu.</p></div>
+        <div class="mini"><h3 data-t="t10">Made to fit you</h3><p data-t="p10">Light, dark and pure-black themes, color palettes, text sizes, and alternative app icons.</p></div>
+      </div>
+    </div>
+  </section>
 
-        // Close mobile menu when a nav link is clicked
-        navLinks.querySelectorAll('.nav-link').forEach(function (link) {
-          link.addEventListener('click', function () {
-            navLinks.classList.remove('open');
-            menuToggle.setAttribute('aria-expanded', 'false');
-          });
-        });
-      }
+  <div class="gallery" tabindex="0" aria-label="Screenshots">
+    <img data-shot="01_prayer" src="images/salahmate/en/01_prayer.webp" alt="" width="600" height="1200" loading="lazy">
+    <img data-shot="02_adhan" src="images/salahmate/en/02_adhan.webp" alt="" width="600" height="1200" loading="lazy">
+    <img data-shot="03_masahef" src="images/salahmate/en/03_masahef.webp" alt="" width="600" height="1200" loading="lazy">
+    <img data-shot="04_listen" src="images/salahmate/en/04_listen.webp" alt="" width="600" height="1200" loading="lazy">
+    <img data-shot="05_hifdh" src="images/salahmate/en/05_hifdh.webp" alt="" width="600" height="1200" loading="lazy">
+    <img data-shot="06_widgets" src="images/salahmate/en/06_widgets.webp" alt="" width="600" height="1200" loading="lazy">
+    <img data-shot="07_qibla_khitma" src="images/salahmate/en/07_qibla_khitma.webp" alt="" width="600" height="1200" loading="lazy">
+    <img data-shot="08_dhikr" src="images/salahmate/en/08_dhikr.webp" alt="" width="600" height="1200" loading="lazy">
+  </div>
 
-      /* ----------------------------------------
-         Scroll-triggered Fade-in Animations
-         Uses IntersectionObserver for performance
-         ---------------------------------------- */
-      var fadeElements = document.querySelectorAll('.fade-up');
+  <section id="why">
+    <div class="wrap">
+      <div class="title"><h2 data-t="whyTitle">Why SalahMate?</h2></div>
+      <ul class="why">
+        <li><b data-t="w1">By Muslims, for Muslims</b></li>
+        <li><b data-t="w2">Works offline</b><span data-t="w2s">Prayer times, the Quran text and your adhkar need no connection.</span></li>
+        <li><b data-t="w3">Your data stays yours</b><span data-t="w3s">No account needed to use the app.</span></li>
+        <li><b data-t="w4">Free to use</b><span data-t="w4s">With Ad-free forever and Premium options.</span></li>
+      </ul>
+    </div>
+  </section>
+</div>
 
-      if ('IntersectionObserver' in window) {
-        var observer = new IntersectionObserver(
-          function (entries) {
-            entries.forEach(function (entry) {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                observer.unobserve(entry.target);
-              }
-            });
-          },
-          {
-            threshold: 0.1,
-            rootMargin: '0px 0px -40px 0px',
-          }
-        );
+<div class="night">
+  <div class="stars" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <svg class="moon" viewBox="0 0 100 100" aria-hidden="true" style="top:3rem"><path fill="#ffe3a6" d="M62 8a44 44 0 1 0 30 70A40 40 0 1 1 62 8Z"/></svg>
+  <div class="skyline" aria-hidden="true"></div>
+  <section class="closing wrap">
+    <img class="app-icon" src="images/salahmate/icon-256.png" alt="" width="256" height="256">
+    <h2 data-t="closing">Make every prayer, every page and every dhikr part of your day.</h2>
+    <div class="cta">
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.GroveReaper.salahmate.salahmate" target="_blank" rel="noopener"><svg><use href="#gp"/></svg><span class="two"><small data-t="getIt">Get it on</small>Google Play</span></a>
+    </div>
+  </section>
+</div>
 
-        fadeElements.forEach(function (el) {
-          observer.observe(el);
-        });
-      } else {
-        // Fallback: show all elements immediately
-        fadeElements.forEach(function (el) {
-          el.classList.add('visible');
-        });
-      }
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> SalahMate</span>
+    <ul>
+      <li><a href="mailto:jhmobileapps.dev@gmail.com" data-t="fContact">Contact</a></li>
+      <li><a href="https://jesser.is-a.dev/SalahMate_privacy_policy/Privacy%20Policy%20for%20SalahMate.html" data-t="fPrivacy">Privacy policy</a></li>
+      <li><a href="https://jesser.is-a.dev/SalahMate_privacy_policy/terms-of-service.html" data-t="fTerms">Terms</a></li>
+      <li><a href="https://jesser.is-a.dev/SalahMate_privacy_policy/delete-account.html" data-t="fDelete">Delete account</a></li>
+      <li><a href="index.html" data-t="navMaker">The developer</a></li>
+    </ul>
+  </div>
+</footer>
 
-      /* ----------------------------------------
-         Sticky Header — subtle background on scroll
-         ---------------------------------------- */
-      var header = document.querySelector('.header');
-      var scrollThreshold = 10;
+<script>
+(() => {
+  const T = {
+    fr: {
+      skip: 'Aller aux fonctionnalités', navFeatures: 'Fonctionnalités', navWhy: 'Pourquoi SalahMate', navMaker: 'Le développeur',
+      tagline: 'Par des musulmans, pour les musulmans',
+      intro: "Un compagnon islamique complet. Les heures de prière où que vous soyez, le Coran entier en trois riwayat, vos adhkar et vos duas, et des outils pour mémoriser le Coran, dans une application sereine qui fonctionne hors ligne.",
+      getIt: 'Disponible sur', f1: 'Fonctionne hors ligne', f2: 'Aucun compte nécessaire', f3: '7 langues',
+      featTitle: 'La prière, le Coran et le dhikr dans <span class="g">une application sereine</span>',
+      t1: 'Heures de prière et adhan', p1: "Des heures de prière précises pour toutes les villes du monde, avec la méthode de calcul de votre pays choisie pour vous et la prise en charge des hautes latitudes. Un adhan en plein écran que vous ne manquerez pas, même téléphone verrouillé, des rappels avant chaque prière et un compte à rebours jusqu'à la suivante.",
+      t2: 'Le Coran en trois riwayat', p2: "Lisez le Mushaf en Hafs, Warsh ou Qaloon, page par page comme à l'imprimé, ou dans une vue texte claire avec la traduction française sous chaque ayah.",
+      t3: 'Écouter, lire et comprendre', p3: "Écoutez des récitateurs renommés, ayah par ayah ou sourate entière, et téléchargez-les pour une écoute hors ligne. Ouvrez n'importe quelle ayah pour son tafsir : al-Mukhtasar en français, Ibn Kathir, al-Sa'di et d'autres.",
+      t4: 'Mode hifdh', p4: "Récitez de mémoire et SalahMate suit votre voix : les mots restent cachés jusqu'à ce que vous les disiez, et ce qu'il faut revoir est indiqué. Tout se fait sur votre téléphone, votre voix n'est envoyée nulle part.",
+      t5: "Widgets pour l'écran d'accueil", p5: "La prochaine prière avec un compte à rebours, les prières du jour, votre suivi de prières et un verset du jour, directement sur votre écran d'accueil.",
+      t6: 'Boussole de la Qibla et planificateur de khitma', p6: 'Trouvez la Qibla avec une boussole claire, et planifiez votre khitma : choisissez le nombre de jours, SalahMate vous indique quoi lire chaque jour.',
+      t7: 'Adhkar, duas et tasbih', p7: "Les adhkar du matin, du soir, après la prière et avant le coucher avec compteurs, toute la Citadelle du musulman par thème, et un tasbih numérique aux perles que l'on fait glisser.",
+      t8: 'Suivi des prières et du jeûne', p8: 'Cochez vos prières et vos jours de jeûne, et voyez vos journées s’additionner.',
+      t9: 'Sept langues', p9: "Français, arabe, anglais, bengali, indonésien, turc et ourdou, avec une mise en page de droite à gauche pour l'arabe et l'ourdou.",
+      t10: 'À votre image', p10: "Thèmes clair, sombre et noir pur, palettes de couleurs, tailles de texte et icônes d'application au choix.",
+      whyTitle: 'Pourquoi SalahMate ?', w1: 'Par des musulmans, pour les musulmans', w2: 'Fonctionne hors ligne', w2s: 'Heures de prière, texte du Coran et adhkar sans connexion.',
+      w3: 'Vos données restent les vôtres', w3s: "Aucun compte nécessaire pour utiliser l'application.", w4: 'Gratuit', w4s: 'Avec les options Sans pub à vie et Premium.',
+      closing: 'Faites de chaque prière, chaque page et chaque dhikr une part de votre journée.',
+      fContact: 'Contact', fPrivacy: 'Confidentialité', fTerms: 'Conditions', fDelete: 'Supprimer mon compte'
+    },
+    ar: {
+      skip: 'انتقل إلى المزايا', navFeatures: 'المزايا', navWhy: 'لماذا SalahMate', navMaker: 'المطوّر',
+      tagline: 'من المسلمين، للمسلمين',
+      intro: 'رفيقك الإسلامي المتكامل. مواقيت الصلاة أينما كنت، والقرآن كاملًا بثلاث روايات، وأذكارك وأدعيتك، وأدوات تعينك على حفظ القرآن، في تطبيق هادئ يعمل دون اتصال.',
+      getIt: 'احصل عليه من', f1: 'يعمل دون اتصال', f2: 'لا حاجة إلى حساب', f3: '7 لغات',
+      featTitle: 'الصلاة والقرآن والذكر في <span class="g">تطبيق واحد هادئ</span>',
+      t1: 'مواقيت الصلاة والأذان', p1: 'مواقيت دقيقة لكل مدن العالم، مع اختيار طريقة الحساب المعتمدة في بلدك تلقائيًا ودعم خطوط العرض العليا. أذان بملء الشاشة لن يفوتك حتى والهاتف مقفل، مع تنبيهات قبل كل صلاة وعدّ تنازلي للصلاة القادمة.',
+      t2: 'القرآن بثلاث روايات', p2: 'اقرأ المصحف برواية حفص أو ورش أو قالون، صفحةً صفحة كما في المطبوع، أو في عرض نصي واضح.',
+      t3: 'استمع وتدبّر', p3: 'استمع إلى كبار القرّاء آيةً آية أو السورة كاملة، ونزّلها للاستماع دون اتصال. افتح أي آية لتقرأ تفسيرها: ابن كثير والميسر وأسباب النزول.',
+      t4: 'وضع التسميع', p4: 'سمّع حفظك من ذاكرتك، ويتابع SalahMate صوتك فيُخفي الكلمات حتى تقولها ويُعلّم ما يحتاج إلى مراجعة. كل ذلك على هاتفك دون أن يُرسل صوتك إلى أي مكان.',
+      t5: 'أدوات الشاشة الرئيسية', p5: 'الصلاة القادمة مع عدّ تنازلي، وصلوات اليوم، ومتابعة صلواتك، وآية اليوم، على شاشتك الرئيسية مباشرة.',
+      t6: 'بوصلة القبلة ومخطط الختمة', p6: 'اعرف اتجاه القبلة ببوصلة واضحة، وخطط لختمتك: اختر عدد الأيام ويخبرك SalahMate بوِردك كل يوم.',
+      t7: 'الأذكار والأدعية والتسبيح', p7: 'أذكار الصباح والمساء وبعد الصلاة وقبل النوم مع العدّاد، وحصن المسلم كاملًا مرتبًا حسب الموضوع، ومسبحة رقمية بحبات تمررها بإصبعك.',
+      t8: 'متابعة الصلاة والصيام', p8: 'سجّل صلواتك وأيام صيامك، وشاهد أيامك تتوالى.',
+      t9: 'سبع لغات', p9: 'العربية والإنجليزية والفرنسية والبنغالية والإندونيسية والتركية والأردية، مع واجهة من اليمين إلى اليسار للعربية والأردية.',
+      t10: 'على ذوقك', p10: 'مظاهر فاتح وداكن وأسود خالص، ولوحات ألوان، وأحجام خط، وأيقونات بديلة للتطبيق.',
+      whyTitle: 'لماذا SalahMate؟', w1: 'من المسلمين، للمسلمين', w2: 'يعمل دون اتصال', w2s: 'المواقيت ونص القرآن والأذكار لا تحتاج إلى إنترنت.',
+      w3: 'بياناتك ملكك', w3s: 'لا حاجة إلى حساب لاستخدام التطبيق.', w4: 'مجاني', w4s: 'مع خيارَي بلا إعلانات للأبد وبريميوم.',
+      closing: 'اجعل كل صلاة وكل صفحة وكل ذكر جزءًا من يومك.',
+      fContact: 'تواصل معنا', fPrivacy: 'سياسة الخصوصية', fTerms: 'الشروط', fDelete: 'حذف الحساب'
+    }
+  };
+  // English is the page's own text; keep a copy so switching back restores it.
+  const nodes = [...document.querySelectorAll('[data-t]')];
+  T.en = {};
+  nodes.forEach((n) => { T.en[n.dataset.t] ??= n.innerHTML; });
+  const shots = [...document.querySelectorAll('[data-shot]')];
+  const buttons = [...document.querySelectorAll('[data-lang]')];
 
-      window.addEventListener(
-        'scroll',
-        function () {
-          if (window.scrollY > scrollThreshold) {
-            header.style.backgroundColor = 'rgba(18, 18, 18, 0.95)';
-          } else {
-            header.style.backgroundColor = 'rgba(18, 18, 18, 0.85)';
-          }
-        },
-        { passive: true }
-      );
-    })();
-  </script>
+  const apply = (lang) => {
+    if (!T[lang]) lang = 'en';
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    nodes.forEach((n) => { const v = T[lang][n.dataset.t] ?? T.en[n.dataset.t]; if (v != null) n.innerHTML = v; });
+    shots.forEach((img) => { img.src = `images/salahmate/${lang}/${img.dataset.shot}.webp`; });
+    buttons.forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+    try { localStorage.setItem('sm-lang', lang); } catch (e) {}
+    const u = new URL(location.href);
+    if (lang === 'en') u.searchParams.delete('lang'); else u.searchParams.set('lang', lang);
+    history.replaceState(null, '', u);
+  };
+  buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.lang)));
+
+  let start = new URLSearchParams(location.search).get('lang');
+  if (!start) { try { start = localStorage.getItem('sm-lang'); } catch (e) {} }
+  if (!start) start = (navigator.language || 'en').slice(0, 2);
+  if (start !== 'en' && T[start]) apply(start);
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
 </body>
 </html>
